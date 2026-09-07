@@ -1,72 +1,96 @@
-import { useTheme } from "@/app/context/theme";
-import { useWidth } from "@/app/CustomHook/useWidth";
-import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { FiArrowUpRight, FiLock } from "react-icons/fi";
 
 interface ProjectCardProps {
-  image: string;
   title: string;
-  desc: String;
+  type: string;
+  period: string;
+  role: string;
+  desc: string;
+  clients: string[];
   tech: string[];
-  live: string;
-  duration: string;
-  github: string;
+  link: string;
+  private: boolean;
+  index: number;
 }
 
 function ProjectCard({
-  image,
   title,
+  type,
+  period,
+  role,
   desc,
+  clients,
   tech,
-  live,
-  duration,
-  github,
+  link,
+  private: isPrivate,
+  index,
 }: ProjectCardProps) {
-  const width = useWidth();
-  const { theme } = useTheme();
-
   return (
-    <div className="flex flex-row justify-between gap-10 my-[6%] mx-[2%] flex-wrap">
-      <Image
-        src={image}
-        alt={title}
-        width={width! * 0.4}
-        height={20}
-        className="rounded-xl object-contain w-[100%] md:w-[40%]"
-      />
-      <div className="flex flex-col gap-3 w-[100%] md:w-[50%]">
-        <p className="text-2xl text-green-500">{title}</p>
-        <p className="text-base text-gray-500">{desc}</p>
-        <div>
-          <p className="text-base text-red-400 my-[3%]">Project Info</p>
-          <div
-            className="flex justify-between items-center text-base border-b-1 pb-2 mt-2"
-            style={{ borderBottomColor: theme === "light" ? "black" : "white" }}
-          >
-            <p>Completion Time</p>
-            <p>{duration}</p>
+    <div className="flex flex-col gap-6 py-10 md:flex-row md:gap-12">
+      {/* meta column */}
+      <div className="flex shrink-0 flex-row items-center justify-between gap-4 md:w-48 md:flex-col md:items-start md:justify-start">
+        <span className="font-display text-5xl font-bold text-ink/15">
+          {String(index).padStart(2, "0")}
+        </span>
+        <div className="text-right md:text-left">
+          <span className="mont-chip border-lime-deep! bg-lime/40!">
+            {type}
+          </span>
+          <p className="mt-2 text-sm text-ink-soft">{period}</p>
+        </div>
+      </div>
+
+      {/* content column */}
+      <div className="flex w-full flex-col">
+        <p className="font-display text-2xl font-medium md:text-3xl">{title}</p>
+        <p className="mt-1 text-ink-soft">{role}</p>
+
+        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-soft">
+          {desc}
+        </p>
+
+        {clients.length > 0 && (
+          <div className="mt-5">
+            <p className="text-xs font-medium uppercase tracking-wider text-ink-soft">
+              Powering brands like
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {clients.map((c) => (
+                <span key={c} className="mont-chip">
+                  {c}
+                </span>
+              ))}
+            </div>
           </div>
-          <div
-            className="flex flex-row gap-3 justify-between items-center text-base border-b-1 pb-2 mt-2 flex-wrap"
-            style={{ borderBottomColor: theme === "light" ? "black" : "white" }}
-          >
-            <p className="w-[40%]">Technologies</p>
-            <p>{tech.join(", ")}</p>
-          </div>
+        )}
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          {tech.map((t) => (
+            <span
+              key={t}
+              className="rounded-full bg-cream-2 px-3 py-1 text-sm text-ink-soft"
+            >
+              {t}
+            </span>
+          ))}
         </div>
 
-        <div className="flex gap-10">
-          <Link
-            href={live}
-            target="_blank"
-            className="underline text-green-500 text-base"
-          >
-            Live Demo
-          </Link>
-          <Link href={github} target="_blank" className="underline text-base">
-            View In Github
-          </Link>
+        <div className="mt-6">
+          {link ? (
+            <Link
+              href={link}
+              target="_blank"
+              className="mont-btn mont-btn--lime h-11 text-[15px]"
+            >
+              View app <FiArrowUpRight size={17} />
+            </Link>
+          ) : isPrivate ? (
+            <span className="inline-flex items-center gap-2 text-sm text-ink-soft">
+              <FiLock size={14} /> Private · Company project
+            </span>
+          ) : null}
         </div>
       </div>
     </div>

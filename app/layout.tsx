@@ -1,20 +1,51 @@
 import type { Metadata } from "next";
-import { Space_Mono } from "next/font/google";
+import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
-import { ThemeProvider } from "./context/theme";
 import MainProvider from "./components/MainProvider";
 import { ScrollProvider } from "./context/ScrollContext";
 
-export const spaceMono = Space_Mono({
-  variable: "--font-space-mono", // Define a CSS variable
+export const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
-  weight: ["400", "700"], // Specify available weights
+  weight: ["400", "500", "700"],
 });
 
+export const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const SITE_URL = "https://harshshukla2002in.vercel.app";
+const DESCRIPTION =
+  "React Native / Software Engineer with 2+ years building production-grade mobile apps across EV-tech, aviation, and fitness domains.";
+
 export const metadata: Metadata = {
-  title: "Harsh Shukla",
-  description: "Portfolio",
+  metadataBase: new URL(SITE_URL),
+  title: "Harsh Shukla — React Native / Software Engineer",
+  description: DESCRIPTION,
+  keywords: [
+    "Harsh Shukla",
+    "React Native Developer",
+    "Software Engineer",
+    "Mobile App Developer",
+    "TypeScript",
+    "Full Stack Developer",
+  ],
+  authors: [{ name: "Harsh Shukla" }],
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Harsh Shukla",
+    title: "Harsh Shukla — React Native / Software Engineer",
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Harsh Shukla — React Native / Software Engineer",
+    description: DESCRIPTION,
+  },
 };
 
 export default function RootLayout({
@@ -24,15 +55,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${spaceMono.variable} antialiased scroll-smooth`}>
-        <ThemeProvider>
-          <ScrollProvider>
-            <MainProvider>
-              <Navbar />
-              {children}
-            </MainProvider>
-          </ScrollProvider>
-        </ThemeProvider>
+      <body className={`${spaceGrotesk.variable} ${inter.variable} antialiased`}>
+        <ScrollProvider>
+          <MainProvider>
+            <Navbar />
+            {children}
+          </MainProvider>
+        </ScrollProvider>
       </body>
     </html>
   );

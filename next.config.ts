@@ -1,26 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   images: {
-    domains: [
-      "cdn-icons-png.freepik.com",
-      "www.loonapix.com",
-      "static-00.iconduck.com",
-      "cdn4.iconfinder.com",
-      "www.drupal.org",
-      "devtop.io",
-      "encrypted-tbn0.gstatic.com",
-      "anugraha.co",
-      "media.licdn.com",
-      "i.postimg.cc",
-      "upload.wikimedia.org",
-      "cdn.worldvectorlogo.com",
-      "img.icons8.com",
-      "cdn.iconscout.com",
-      "www.svgrepo.com",
-      "static.vecteezy.com",
+    // Allow images from any HTTPS host so swapping logo URLs never needs a
+    // config change. Fine for a portfolio that pulls logos from various CDNs.
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "**",
+      },
     ],
+    // Allow remote SVG logos (anugraha, svgrepo, worldvectorlogo, etc.) to be
+    // served by next/image, with a locked-down CSP so they can't execute.
+    dangerouslyAllowSVG: true,
+    contentDispositionType: "attachment",
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   devIndicators: false,
 };

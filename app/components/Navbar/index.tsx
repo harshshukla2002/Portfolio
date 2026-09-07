@@ -1,29 +1,14 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import React, { useState } from "react";
-import { IoSunnyOutline, IoMoonOutline } from "react-icons/io5";
+import React, { useEffect, useState } from "react";
 import { RxCross1 } from "react-icons/rx";
+import { HiMenuAlt4 } from "react-icons/hi";
+import { FiArrowUpRight } from "react-icons/fi";
 
-import { COLORS } from "@/app/constants/Colors";
-import { useTheme } from "@/app/context/theme";
-import { Switch } from "@/components/ui/switch";
-
-import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogHeader,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
 import {
   Drawer,
-  DrawerClose,
   DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
   DrawerHeader,
-  DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
 
@@ -31,10 +16,12 @@ import "./styles.css";
 import { useWidth } from "@/app/CustomHook/useWidth";
 import { useScroll } from "@/app/context/ScrollContext";
 
+const RESUME_URL =
+  "https://drive.google.com/file/d/1Ex4jvjVNjB4Lnxo3eTj8g_-np3AdMNGQ/view?usp=sharing";
+
 const Navbar = () => {
   const width = useWidth();
   const [open, setOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
   const {
     contactRef,
     aboutRef,
@@ -44,158 +31,121 @@ const Navbar = () => {
     homeRef,
   } = useScroll();
 
+  const [active, setActive] = useState("home");
+
+  const links = [
+    { id: "home", label: "Home", ref: homeRef },
+    { id: "about", label: "About", ref: aboutRef },
+    { id: "experience", label: "Experience", ref: experienceRef },
+    { id: "projects", label: "Projects", ref: projectsRef },
+    { id: "skills", label: "Skills", ref: skillsRef },
+    { id: "contact", label: "Contact", ref: contactRef },
+  ];
+
+  const go = (ref: (typeof links)[number]["ref"]) => {
+    ref.current?.scrollIntoView({ behavior: "smooth" });
+    setOpen(false);
+  };
+
+  useEffect(() => {
+    const sections = links
+      .map((l) => l.ref.current)
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.target.id) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+    );
+
+    sections.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
-    <div
-      className="mx-auto p-5 text-white rounded-xl flex justify-between items-center"
-      style={{
-        background: theme === "light" ? COLORS.lightNavBg : COLORS.darkNavBg,
-        borderLeft: theme === "dark" ? "1px solid green" : "",
-        borderBottom: theme === "dark" ? "1px solid green" : "",
-        width: theme === "dark" ? "90.1%" : "90%",
-      }}
-    >
-      <div className="flex gap-2 items-center text-2xl">
-        <Image
-          src={"https://cdn-icons-png.freepik.com/512/9800/9800718.png"}
-          alt="image"
-          width={40}
-          height={40}
-        />
-        <p>Harsh</p>
-      </div>
-      {width! > 1150 ? (
-        <>
-          <div className="flex gap-8 text-white text-xl">
-            <p
-              onClick={() =>
-                homeRef.current!.scrollIntoView({ behavior: "smooth" })
-              }
-              className="cursor-pointer opacity-70 hover:opacity-100 transition-all"
-            >
-              Home
-            </p>
-            <p
-              onClick={() =>
-                aboutRef.current!.scrollIntoView({ behavior: "smooth" })
-              }
-              className="cursor-pointer opacity-70 hover:opacity-100 transition-all"
-            >
-              About
-            </p>
-            <p
-              onClick={() =>
-                experienceRef.current!.scrollIntoView({ behavior: "smooth" })
-              }
-              className="cursor-pointer opacity-70 hover:opacity-100 transition-all"
-            >
-              Experience
-            </p>
-            <p
-              onClick={() =>
-                projectsRef.current!.scrollIntoView({ behavior: "smooth" })
-              }
-              className="cursor-pointer opacity-70 hover:opacity-100 transition-all"
-            >
-              Projects
-            </p>
-            <p
-              onClick={() =>
-                skillsRef.current!.scrollIntoView({ behavior: "smooth" })
-              }
-              className="cursor-pointer opacity-70 hover:opacity-100 transition-all"
-            >
-              Skills
-            </p>
-            <p
-              onClick={() =>
-                contactRef.current!.scrollIntoView({ behavior: "smooth" })
-              }
-              className="cursor-pointer opacity-70 hover:opacity-100 transition-all"
-            >
-              Contact
-            </p>
-          </div>
-          <div className="text-xl flex gap-4">
-            <div className="flex gap-3 items-center">
-              <IoSunnyOutline size={22} />
-              <Switch onClick={toggleTheme} checked={theme === "dark"} />
-              <IoMoonOutline size={20} />
-            </div>
-            <a
-              className="resume"
-              href="/PDF/Harsh-Shukla-Resume.pdf"
-              id="resume-button-1"
-              onClick={() =>
-                window.open(
-                  "https://drive.google.com/file/d/1Ex4jvjVNjB4Lnxo3eTj8g_-np3AdMNGQ/view?usp=sharing"
-                )
-              }
-              download="Harsh-Shukla-Resume"
-            >
-              <button className="resume-1">
-                <span className="resume-1-content">Download</span>
-              </button>
-            </a>
-          </div>
-        </>
-      ) : (
-        <Drawer open={open}>
-          <DrawerTrigger>
-            <Image
-              src="/Images/menu.png"
-              alt="hamburger"
-              width={40}
-              height={40}
-              onClick={() => setOpen(true)}
-            />
-          </DrawerTrigger>
+    <div className="mont-wrap sticky top-4 z-50">
+      <div className="mont-card flex items-center justify-between px-5 py-3 backdrop-blur-md bg-paper/85">
+        <div className="flex items-center gap-2">
+          <span className="font-display text-xl font-bold tracking-tight text-ink">
+            Harsh Shukla
+          </span>
+          <span className="text-lime-deep text-xl leading-none">®</span>
+        </div>
 
-          <DrawerContent>
-            <DrawerHeader className="flex items-end">
-              <RxCross1 onClick={() => setOpen(false)} size={30} />
-            </DrawerHeader>
-            <div className="flex flex-col gap-5 text-xl justify-center items-center mb-[5%]">
-              <div className="flex gap-3 items-center">
-                <IoSunnyOutline size={22} />
-                <Switch onClick={toggleTheme} checked={theme === "dark"} />
-                <IoMoonOutline size={20} />
-              </div>
-              <a
-                className="resume"
-                href="/PDF/Harsh-Shukla-Resume.pdf"
-                id="resume-button-1"
-                onClick={() =>
-                  window.open(
-                    "https://drive.google.com/file/d/1Ex4jvjVNjB4Lnxo3eTj8g_-np3AdMNGQ/view?usp=sharing"
-                  )
-                }
-                download="Harsh-Shukla-Resume"
-              >
-                <button className="resume-1">
-                  <span className="resume-1-content">Download</span>
+        {width! > 1150 ? (
+          <>
+            <nav className="flex gap-7 font-display text-[15px]">
+              {links.map((l) => (
+                <button
+                  key={l.label}
+                  onClick={() => go(l.ref)}
+                  className={`mont-nav-link ${
+                    active === l.id ? "is-active" : ""
+                  }`}
+                >
+                  {l.label}
                 </button>
-              </a>
-            </div>
-          </DrawerContent>
-        </Drawer>
-        // <AlertDialog open={open}>
-        //   <AlertDialogTrigger>
-        //     <Image
-        //       src="/Images/menu.png"
-        //       alt="hamburger"
-        //       width={40}
-        //       height={40}
-        //       onClick={() => setOpen(true)}
-        //     />
-        //   </AlertDialogTrigger>
-        //   <AlertDialogContent>
-        //     <AlertDialogHeader className="flex items-end">
-        //       <RxCross1 onClick={() => setOpen(false)} size={30} />
-        //     </AlertDialogHeader>
+              ))}
+            </nav>
+            <a
+              href="/Harsh-Shukla-Resume.pdf"
+              download="Harsh-Shukla-Resume.pdf"
+              onClick={() => window.open(RESUME_URL, "_blank")}
+              className="mont-btn mont-btn--dark h-11 text-[15px]"
+            >
+              Download CV <FiArrowUpRight size={18} />
+            </a>
+          </>
+        ) : (
+          <Drawer open={open} onOpenChange={setOpen}>
+            <DrawerTrigger asChild>
+              <button
+                aria-label="Open menu"
+                className="mont-btn mont-btn--dark h-11 w-11 px-0!"
+                onClick={() => setOpen(true)}
+              >
+                <HiMenuAlt4 size={20} />
+              </button>
+            </DrawerTrigger>
 
-        //   </AlertDialogContent>
-        // </AlertDialog>
-      )}
+            <DrawerContent>
+              <DrawerHeader className="flex items-center justify-between">
+                <span className="font-display text-lg font-bold">Menu</span>
+                <button aria-label="Close menu" onClick={() => setOpen(false)}>
+                  <RxCross1 size={24} />
+                </button>
+              </DrawerHeader>
+              <nav className="flex flex-col gap-1 px-5 pb-4 font-display text-2xl">
+                {links.map((l) => (
+                  <button
+                    key={l.label}
+                    onClick={() => go(l.ref)}
+                    className="py-2 text-left text-ink/80 hover:text-ink transition-colors"
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </nav>
+              <div className="px-5 pb-8">
+                <a
+                  href="/Harsh-Shukla-Resume.pdf"
+                  download="Harsh-Shukla-Resume.pdf"
+                  onClick={() => window.open(RESUME_URL, "_blank")}
+                  className="mont-btn mont-btn--lime w-full"
+                >
+                  Download CV <FiArrowUpRight size={18} />
+                </a>
+              </div>
+            </DrawerContent>
+          </Drawer>
+        )}
+      </div>
     </div>
   );
 };

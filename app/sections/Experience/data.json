@@ -6,7 +6,7 @@
       "duration": "Feb 2025 - Present"
     },
     {
-      "image": "https://anugraha.co/logo.png",
+      "image": "https://anugraha.co/AEPL_lOGO.svg",
       "company": "Anugraha Exceed Incorporated",
       "duration": "June 2024 - Nov 2024"
     },
@@ -20,32 +20,58 @@
     {
       "company": "Kazam",
       "position": "Software Developer Engineer I",
-      "job-description": [
-        "React Native App Development: Led the development of a white-labeled React Native app, integrating features like dynamic branding, Firebase, and Fastlane automation.",
-        "Navigation and Maps Integration: Implemented navigation features, including Drawer, Stack, and Bottom Tab navigation, with maps integration and random marker placement.",
-        "Branding and Versioning: Managed branding switches and build/version automation with Fastlane to cater to multiple brand configurations."
+      "highlights": [
+        { "value": "30+", "label": "Branded apps shipped" },
+        { "value": "~40%", "label": "Faster startup" },
+        { "value": "~80%", "label": "More stable releases" }
       ],
-      "technologies": ["React Native", "Fastlane", "Firebase"]
+      "job-description": [
+        "Developed and maintained production React Native apps for an EV charging platform, supporting 30+ branded apps and thousands of users across iOS and Android.",
+        "Built scalable white-label architecture with dynamic theming and Firebase Remote Config, enabling multiple branded apps from a shared codebase.",
+        "Integrated multiple payment gateways end-to-end (Razorpay, Stripe, PayPlus, and more) — SDK integration, order lifecycle, transaction handling, and failure scenarios.",
+        "Improved app startup performance by ~40% and release stability by ~80% through lazy loading, render optimization, and a dedicated stable/release workflow."
+      ],
+      "technologies": [
+        "React Native",
+        "TypeScript",
+        "Firebase",
+        "Razorpay",
+        "Stripe"
+      ]
     },
     {
       "company": "Anugraha Exceed Incorporated",
       "position": "Mobile Application Developer",
-      "job-description": [
-        "Pilot Training App Development: Developed multiple aviation-related forms and streamlined data entry processes for airline pilot training using React Native.",
-        "Calendar Integration: Built a calendar event page for scheduling pilot training sessions, improving user experience and efficiency.",
-        "Cross-Functional Collaboration: Worked closely with the design and backend teams to ensure smooth app functionality and user interface."
+      "highlights": [
+        { "value": "30%", "label": "Faster data entry" },
+        { "value": "iOS + Android", "label": "Cross-platform" }
       ],
-      "technologies": ["React Native"]
+      "job-description": [
+        "Built dynamic aviation data-entry forms with field-level validation, improving pilot training record data-entry efficiency by 30%.",
+        "Developed a calendar-based scheduling module for pilot training sessions, replacing manual coordination with a structured, filterable workflow.",
+        "Collaborated with backend and product teams to translate requirements into reusable, maintainable React Native components."
+      ],
+      "technologies": ["React Native", "TypeScript"]
     },
     {
       "company": "Masai School",
       "position": "SDE Intern",
-      "job-description": [
-        "Developed and Maintained Mobile App Features: Worked on the Trifit mobile application, specifically focusing on the login and user profile sections, using React Native.",
-        "State Management: Utilized Redux to manage the state effectively and ensure seamless user interactions.",
-        "Backend Development: Collaborated on backend tasks, integrating APIs and ensuring smooth communication between the frontend and backend systems."
+      "highlights": [
+        { "value": "3+", "label": "Core modules built" },
+        { "value": "JWT", "label": "Auth & refresh flows" }
       ],
-      "technologies": ["NodeJs", "React", "MongoDB", "React Native"]
+      "job-description": [
+        "Built authentication and user-profile modules for the Trifit React Native app using Redux, including protected navigation based on session state.",
+        "Developed RESTful backend APIs using Node.js, Express.js, and MongoDB — including queries, indexing, validation, and API integration.",
+        "Implemented JWT-based authentication with secure token handling and refresh flows, maintaining sessions across app restarts."
+      ],
+      "technologies": [
+        "React Native",
+        "Redux",
+        "Node.js",
+        "Express.js",
+        "MongoDB"
+      ]
     }
   ]
 }

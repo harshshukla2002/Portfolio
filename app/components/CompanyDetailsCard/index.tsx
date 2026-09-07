@@ -1,38 +1,61 @@
 import React from "react";
-import { LuDot } from "react-icons/lu";
+
+interface Highlight {
+  value: string;
+  label: string;
+}
 
 interface CompanyDetailsCardProps {
+  company: string;
   position: string;
   jobDescription: string[];
   technologies: string[];
+  highlights?: Highlight[];
 }
 
 function CompanyDetailsCard({
+  company,
   jobDescription,
   position,
   technologies,
+  highlights,
 }: CompanyDetailsCardProps) {
   return (
     <div>
-      <p className="text-2xl text-green-500">{position}</p>
-      <div className="my-5 text-lg">
-        {jobDescription.map((job) => {
-          return (
-            <div key={job} className="flex gap-2 items-center my-3">
-              <LuDot size={60} />
-              <p>{job}</p>
+      <p className="font-display text-2xl font-medium">{position}</p>
+      <p className="mt-1 text-ink-soft">{company}</p>
+
+      {highlights && highlights.length > 0 && (
+        <div className="mt-6 flex flex-wrap gap-3">
+          {highlights.map((h) => (
+            <div
+              key={h.label}
+              className="rounded-xl border border-border bg-cream-2 px-4 py-3"
+            >
+              <p className="font-display text-2xl font-bold leading-none">
+                {h.value}
+              </p>
+              <p className="mt-1 text-xs text-ink-soft">{h.label}</p>
             </div>
-          );
-        })}
-      </div>
-      <div className="flex gap-3 flex-wrap">
-        {technologies.map((tech) => {
-          return (
-            <div key={tech} className="border-2 px-2 py-1 rounded">
-              {tech}
-            </div>
-          );
-        })}
+          ))}
+        </div>
+      )}
+
+      <ul className="mt-6 flex flex-col gap-4">
+        {jobDescription.map((job) => (
+          <li key={job} className="flex gap-3 text-[15px] leading-relaxed">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-lime-deep" />
+            <span>{job}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-7 flex flex-wrap gap-2.5">
+        {technologies.map((tech) => (
+          <span key={tech} className="mont-chip">
+            {tech}
+          </span>
+        ))}
       </div>
     </div>
   );

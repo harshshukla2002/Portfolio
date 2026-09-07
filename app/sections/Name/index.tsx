@@ -1,120 +1,66 @@
 "use client";
 
-import { COLORS } from "@/app/constants/Colors";
 import { useScroll } from "@/app/context/ScrollContext";
-import { useTheme } from "@/app/context/theme";
-import { useWidth } from "@/app/CustomHook/useWidth";
-import Image from "next/image";
 import React from "react";
-import { useLottie } from "lottie-react";
-import dynamic from "next/dynamic";
+import { FiArrowUpRight, FiArrowDown } from "react-icons/fi";
+
+const RESUME_URL =
+  "https://drive.google.com/file/d/1Ex4jvjVNjB4Lnxo3eTj8g_-np3AdMNGQ/view?usp=sharing";
+
+const TECH = ["React Native", "TypeScript", "React", "Next.js", "Node.js"];
 
 const Name = () => {
-  const { theme } = useTheme();
-  const width = useWidth();
-  const { homeRef: ref } = useScroll();
-
-  const LottiePlayer = dynamic(() => import("../../components/LottiePlayer"), {
-    ssr: false,
-  });
+  const { homeRef: ref, contactRef } = useScroll();
 
   return (
-    <section ref={ref} id="home" className="scroll-mt-5">
-      <div
-        className="my-5 rounded-2xl mx-1.5 flex gap-20 justify-between items-center p-10"
-        style={{
-          background:
-            theme === "light" ? COLORS.lightCardBg : COLORS.darkCardBg,
-          borderBottom: theme === "dark" ? "1px solid green" : "",
-          borderRight: theme === "dark" ? "1px solid green" : "",
-          flexWrap: width! > 1000 ? "nowrap" : "wrap",
-        }}
-      >
-        <div className="w-[100%] md:w-[50%]">
-          <LottiePlayer />
-        </div>
-        <div
-          className=" flex flex-col gap-4"
-          style={{ width: width! > 1000 ? "45%" : "90%" }}
-        >
-          <p className="text-2xl">
-            <span style={{ color: "#E97B7B" }}>{"<span>"}</span> Heyy, I'm Harsh{" "}
-            <span style={{ color: "#E97B7B" }}>{"</span>"}</span>
-          </p>
-          <p className="text-5xl">
-            <span style={{ color: "green" }}>{"{Full Stack}"} </span>
-            Web & App Developer_
-          </p>
-          <p className="text-gray-500 text-xl">
-            <span style={{ color: "#E97B7B" }}>{"<p>"}</span> With expertise in
-            cutting edge technologies such as{" "}
-            <span style={{ color: "#E97B7B", fontSize: "20px" }}>
-              NodeJS, React, NextJs
-            </span>{" "}
-            and{" "}
-            <span style={{ color: "#E97B7B", fontSize: "20px" }}>
-              React Native
-            </span>{" "}
-            ... i create web solutions that are both inovative and robust{" "}
-            <span style={{ color: "#E97B7B" }}>{"</p>"}</span>
-          </p>
-          <div
-            className="flex gap-5 items-center m-10"
-            style={{ flexWrap: width! > 600 ? "nowrap" : "wrap" }}
-          >
-            <Image
-              src={
-                "https://static-00.iconduck.com/assets.00/node-js-icon-1817x2048-g8tzf91e.png"
-              }
-              width={40}
-              height={40}
-              alt="nodejs"
-            />{" "}
-            <Image
-              src={
-                "https://cdn4.iconfinder.com/data/icons/logos-3/600/React.js_logo-512.png"
-              }
-              width={40}
-              height={40}
-              alt="reactjs"
-            />{" "}
-            <Image
-              src={
-                "https://www.drupal.org/files/project-images/nextjs-icon-dark-background.png"
-              }
-              width={40}
-              height={40}
-              alt="nextjs"
-            />{" "}
-            <Image
-              src={
-                "https://devtop.io/wp-content/uploads/2022/10/react-native-1.png"
-              }
-              width={60}
-              height={60}
-              alt="react native"
-            />{" "}
-            <p className="text-xl"> ... and more</p>
-          </div>
-          <div
-            className=""
-            id="resume-button-2"
-            onClick={() =>
-              window.open(
-                "https://drive.google.com/file/d/1Ex4jvjVNjB4Lnxo3eTj8g_-np3AdMNGQ/view?usp=sharing"
-              )
-            }
-          >
-            <a
-              className="resume"
-              href="/PDF/Harsh-Shukla-Resume.pdf"
-              id="resume-link-2"
-              download="Harsh-Shukla-Resume"
-            >
-              <button className="resume-1">
-                <span className="resume-1-content">Download</span>
+    <section ref={ref} id="home" className="scroll-mt-28">
+      <div className="mont-wrap mt-4">
+        <div className="mont-card px-6 py-16 md:px-12 md:py-24">
+          <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+            <span className="mont-eyebrow">
+              React Native · Full Stack Developer
+            </span>
+
+            <h1 className="mont-title mt-6 text-[2.6rem] leading-[1.03] sm:text-6xl lg:text-[4.6rem]">
+              I build production-grade{" "}
+              <span className="mont-mark">mobile apps</span> that ship.
+            </h1>
+
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-ink-soft">
+              React Native / Software Engineer with{" "}
+              <span className="text-ink font-medium">2+ years</span> shipping
+              production apps across EV-tech, aviation, and fitness — from
+              white-label architecture and payments to performance and real-time
+              features.
+            </p>
+
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
+              <button
+                onClick={() =>
+                  contactRef.current?.scrollIntoView({ behavior: "smooth" })
+                }
+                className="mont-btn mont-btn--dark"
+              >
+                Let&apos;s talk <FiArrowUpRight size={18} />
               </button>
-            </a>
+              <a
+                href="/Harsh-Shukla-Resume.pdf"
+                download="Harsh-Shukla-Resume.pdf"
+                onClick={() => window.open(RESUME_URL, "_blank")}
+                className="mont-btn mont-btn--ghost"
+              >
+                Download CV <FiArrowDown size={18} />
+              </a>
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5">
+              {TECH.map((t) => (
+                <span key={t} className="mont-chip">
+                  {t}
+                </span>
+              ))}
+              <span className="text-ink-soft text-sm">…and more</span>
+            </div>
           </div>
         </div>
       </div>

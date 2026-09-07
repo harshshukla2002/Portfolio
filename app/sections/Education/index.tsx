@@ -1,45 +1,34 @@
 import React from "react";
-import { IoIosBook } from "react-icons/io";
 
-import { COLORS } from "@/app/constants/Colors";
-import { useTheme } from "@/app/context/theme";
-import { useWidth } from "@/app/CustomHook/useWidth";
 import { education } from "./data.json";
 import "./styles.css";
 
 function Education() {
-  const { theme } = useTheme();
-  const width = useWidth();
-
   return (
-    <div
-      className="my-5 rounded-2xl mx-1.5 p-10"
-      style={{
-        background: theme === "light" ? COLORS.lightCardBg : COLORS.darkCardBg,
-      }}
-    >
-      <div className="flex flex-row gap-3 items-center">
-        <IoIosBook size={30} color="green" />
-        <p className="text-2xl text-green-500">Education</p>
-      </div>
-      <div className="m-[4%] md:m-[2%]">
-        <ul className="StepProgress">
-          {education.map((ed) => {
-            return (
-              <li
-                className={`StepProgress-item ${
-                  theme === "light" ? "dark" : ""
-                }`}
-                key={ed.degree}
-              >
-                <p className="text-green-500 text-xl">
-                  <span className="text-gray-500 text-lg">{ed.duration}:</span>{" "}
-                  {ed.from}
-                </p>
-                <p className="text-lg ml-[1%]">{ed.degree}</p>
-              </li>
-            );
-          })}
+    <div className="mont-wrap mt-4">
+      <div className="mont-card px-6 py-12 md:px-12 md:py-16">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <span className="mont-eyebrow">Education</span>
+            <h2 className="mont-title mt-5 text-4xl md:text-5xl">
+              Where I <span className="text-ink-soft">learned the craft</span>
+            </h2>
+          </div>
+          <p className="mont-index">(03 — Background)</p>
+        </div>
+
+        <ul className="StepProgress mt-12">
+          {education.map((ed) => (
+            <li className="StepProgress-item" key={ed.degree}>
+              <p className="text-sm font-medium uppercase tracking-wider text-ink-soft">
+                {ed.duration}
+              </p>
+              <p className="font-display mt-1 text-xl font-medium md:text-2xl">
+                {ed.degree}
+              </p>
+              <p className="mt-1 text-ink-soft">{ed.from}</p>
+            </li>
+          ))}
         </ul>
       </div>
     </div>

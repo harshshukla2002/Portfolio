@@ -1,31 +1,75 @@
 {
   "Skills": [
-    "https://static-00.iconduck.com/assets.00/node-js-icon-454x512-nztofx17.png",
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1150px-React-icon.svg.png",
-    "https://cdn.worldvectorlogo.com/logos/react-native-1.svg",
-    "https://img.icons8.com/fluent-systems-filled/200/40C057/nextjs.png",
-    "https://img.icons8.com/?size=512&id=SDVmtZ6VBGXt&format=png",
-    "https://cdn.iconscout.com/icon/free/png-256/free-mysql-logo-icon-download-in-svg-png-gif-file-formats--technology-social-media-company-brand-vol-5-pack-logos-icons-3030165.png?f=webp&w=256",
-    "https://static-00.iconduck.com/assets.00/postgresql-icon-1987x2048-v2fkmdaw.png",
-    "https://www.svgrepo.com/show/331488/mongodb.svg",
-    "https://static-00.iconduck.com/assets.00/typescript-icon-icon-2048x2048-2rhh1z66.png",
-    "https://cdn.iconscout.com/icon/free/png-256/free-graphql-logo-icon-download-in-svg-png-gif-file-formats--technology-social-media-vol-3-pack-logos-icons-2944912.png?f=webp"
+    {
+      "name": "React Native",
+      "icon": "https://cdn.worldvectorlogo.com/logos/react-native-1.svg"
+    },
+    {
+      "name": "React",
+      "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1280px-React-icon.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+    },
+    {
+      "name": "Redux",
+      "icon": "https://cdn.worldvectorlogo.com/logos/redux.svg"
+    },
+    {
+      "name": "Next.js",
+      "icon": "https://img.icons8.com/fluent-systems-filled/200/40C057/nextjs.png"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "https://images.icon-icons.com/2415/PNG/512/typescript_plain_logo_icon_146316.png"
+    },
+    {
+      "name": "Node.js",
+      "icon": "https://cdn.iconscout.com/icon/free/png-256/free-node-js-icon-svg-download-png-1174935.png"
+    },
+    {
+      "name": "MongoDB",
+      "icon": "https://www.svgrepo.com/show/331488/mongodb.svg"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Postgresql_elephant.svg/960px-Postgresql_elephant.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20080116191800"
+    },
+    {
+      "name": "MySQL",
+      "icon": "https://cdn.iconscout.com/icon/free/png-256/free-mysql-logo-icon-download-in-svg-png-gif-file-formats--technology-social-media-company-brand-vol-5-pack-logos-icons-3030165.png?f=webp&w=256"
+    },
+    {
+      "name": "Firebase",
+      "icon": "https://www.svgrepo.com/show/373595/firebase.svg"
+    }
   ],
 
-  "frontend": [
-    "HTML",
-    "CSS",
-    "Javascript",
-    "Typescript",
-    "React",
-    "Redux",
-    "React Native",
-    "NextJS",
-    "Zustand",
-    "React Query"
-  ],
-  "backend": ["NodeJs", "ExpressJS", "GraphQl", "Prisma"],
-  "database": ["MongoDB", "MySQL", "Postgres"],
-  "tools": ["Git"],
-  "others": ["VS Code", "Jest"]
+  "categories": [
+    {
+      "label": "Mobile",
+      "items": "React Native (New Architecture, JSI, TurboModules), Redux, Expo"
+    },
+    {
+      "label": "Frontend",
+      "items": "React, Next.js, TypeScript, JavaScript, Tailwind CSS"
+    },
+    {
+      "label": "Backend",
+      "items": "Node.js, Express.js, REST APIs"
+    },
+    {
+      "label": "Databases",
+      "items": "MongoDB, PostgreSQL, MySQL, Firebase (Firestore, Remote Config, Auth)"
+    },
+    {
+      "label": "Payments",
+      "items": "Razorpay, Stripe, PayPlus & more (SDK, Order Lifecycle, Transaction Handling)"
+    },
+    {
+      "label": "Tools",
+      "items": "Git, Firebase, GitHub Actions"
+    },
+    {
+      "label": "Core",
+      "items": "Data Structures & Algorithms, System Design"
+    }
+  ]
 }

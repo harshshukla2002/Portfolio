@@ -2,28 +2,33 @@
   "data": [
     {
       "icon": "desktop",
-      "title": "Web & App Development",
-      "description": "Building responsive and scalable web and mobile applications using modern technologies like HTML, CSS, JavaScript, React, Angular, and Next.js to deliver seamless user experiences."
+      "title": "Mobile App Development",
+      "description": "Building and maintaining production-grade React Native apps for iOS and Android using TypeScript, the New Architecture, JSI, and TurboModules."
     },
     {
       "icon": "database",
-      "title": "Database Management",
-      "description": "Designing and maintaining efficient, secure, and scalable databases using SQL and NoSQL solutions to ensure data integrity and optimized performance."
+      "title": "White-Label Architecture",
+      "description": "Scalable white-label systems with dynamic theming and Firebase Remote Config, running 30+ branded apps from a single shared codebase."
     },
     {
       "icon": "api",
-      "title": "API Development",
-      "description": "Creating robust and secure RESTful and GraphQL APIs to enable seamless communication between frontend and backend systems."
+      "title": "Payment Integrations",
+      "description": "End-to-end workflows across multiple payment gateways (Razorpay, Stripe, PayPlus, and more) — SDK integration, order lifecycle, transaction handling, and failure scenarios across thousands of transactions."
     },
     {
       "icon": "performance",
       "title": "Performance Optimization",
-      "description": "Enhancing the speed, responsiveness, and efficiency of web and mobile applications through advanced optimization techniques and performance best practices."
+      "description": "Improving startup and runtime performance with lazy loading, API-load reduction, FlatList, React.memo, and useCallback for smooth mid-range devices."
     },
     {
       "icon": "ai",
-      "title": "Integrating AI",
-      "description": "Leveraging AI and machine learning technologies to build intelligent features like recommendations, chatbots, and data-driven insights within digital products."
+      "title": "Backend & APIs",
+      "description": "RESTful APIs with Node.js, Express.js, and MongoDB — including JWT auth, indexing, validation, and aggregation for data-heavy endpoints."
+    },
+    {
+      "icon": "realtime",
+      "title": "Real-Time Features",
+      "description": "Shipping live, real-time user workflows — status updates, push notifications, and instant data sync — that keep thousands of users in sync across devices."
     }
   ]
 }

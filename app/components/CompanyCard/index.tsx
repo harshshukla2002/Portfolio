@@ -7,26 +7,47 @@ interface CompanyCardProps {
   image: string;
   company: string;
   duration: string;
+  active: boolean;
   onClick: Dispatch<SetStateAction<string>>;
 }
 
-function CompanyCard({ image, company, duration, onClick }: CompanyCardProps) {
+function CompanyCard({
+  image,
+  company,
+  duration,
+  active,
+  onClick,
+}: CompanyCardProps) {
   return (
-    <div
-      className="flex gap-5 items-center border-2 p-3 rounded-2xl m-5 cursor-pointer flex-col md:flex-row"
+    <button
+      type="button"
       onClick={() => onClick(company)}
+      className={`flex items-center gap-4 rounded-2xl border p-4 text-left transition-all ${
+        active
+          ? "border-transparent bg-ink text-cream"
+          : "border-border bg-cream-2 text-ink hover:border-ink/40"
+      }`}
     >
-      <Image
-        src={image}
-        alt={company}
-        width={company === ANUGRAHA ? 70 : 90}
-        height={company === ANUGRAHA ? 70 : 90}
-      />
-      <div className="text-center sm:text-left">
-        <p className="text-xl">{company}</p>
-        <p className="text-gray-500">{duration}</p>
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-paper">
+        <Image
+          src={image}
+          alt={company}
+          width={company === ANUGRAHA ? 44 : 52}
+          height={company === ANUGRAHA ? 44 : 52}
+          className="object-contain"
+        />
+      </span>
+      <div>
+        <p className="font-display text-lg font-medium leading-tight">
+          {company}
+        </p>
+        <p
+          className={`text-sm ${active ? "text-cream/60" : "text-ink-soft"}`}
+        >
+          {duration}
+        </p>
       </div>
-    </div>
+    </button>
   );
 }
 

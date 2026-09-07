@@ -1,8 +1,9 @@
 export const COLORS = {
-  lightNavBg: "#121928",
-  darkNavBg: "#121212",
-  lightBg: "#E4E7EB",
-  darkBg: "#161616",
-  lightCardBg: "#FFFFFF",
-  darkCardBg: "#121212",
+  cream: "#E9E6DC",
+  cream2: "#F4F2EA",
+  paper: "#FBFAF5",
+  ink: "#16160F",
+  inkSoft: "#6F6F63",
+  lime: "#C6F24E",
+  limeDeep: "#B6E53A",
 };

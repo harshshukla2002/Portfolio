@@ -1,19 +1,25 @@
-import { COLORS } from "@/app/constants/Colors";
-import { useTheme } from "@/app/context/theme";
-import { useWidth } from "@/app/CustomHook/useWidth";
+"use client";
+
 import React from "react";
 import { GoDeviceDesktop, GoDatabase } from "react-icons/go";
 import { MdApi } from "react-icons/md";
 import { CgPerformance } from "react-icons/cg";
-import { RiFontSizeAi } from "react-icons/ri";
+import {
+  FiServer,
+  FiSmartphone,
+  FiCode,
+  FiCloud,
+  FiCheckCircle,
+  FiActivity,
+  FiGitBranch,
+  FiLayers,
+} from "react-icons/fi";
 
 import { data } from "./data.json";
 import OfferCard from "@/app/components/OfferCard";
 import { useScroll } from "@/app/context/ScrollContext";
 
 function AboutMe() {
-  const { theme } = useTheme();
-  const width = useWidth();
   const { aboutRef: ref } = useScroll();
 
   const getIcon = (type: string, size: number) => {
@@ -27,41 +33,52 @@ function AboutMe() {
       case "performance":
         return <CgPerformance size={size} />;
       case "ai":
-        return <RiFontSizeAi size={size} />;
+        return <FiServer size={size} />;
+      case "mobile":
+        return <FiSmartphone size={size} />;
+      case "code":
+        return <FiCode size={size} />;
+      case "cloud":
+        return <FiCloud size={size} />;
+      case "test":
+        return <FiCheckCircle size={size} />;
+      case "realtime":
+        return <FiActivity size={size} />;
+      case "git":
+        return <FiGitBranch size={size} />;
+      case "architecture":
+        return <FiLayers size={size} />;
       default:
         return <GoDeviceDesktop size={size} />;
     }
   };
 
   return (
-    <section ref={ref} id="about" className="scroll-mt-5">
-      <div
-        className="my-5 rounded-2xl mx-1.5 p-10"
-        style={{
-          background:
-            theme === "light" ? COLORS.lightCardBg : COLORS.darkCardBg,
-          flexWrap: width! > 1000 ? "nowrap" : "wrap",
-        }}
-      >
-        <p className="text-2xl text-green-500 text-center">What can I do</p>
-        <p
-          className="text-3xl text-center font-bold mt-2 mx-auto"
-          style={{ width: width! > 800 ? "50%" : "90%" }}
-        >
-          Designing Solutions{" "}
-          <span className="text-gray-500">Customized to Meet Requirements</span>
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-center gap-5 mt-15">
-          {data.map((item) => {
-            return (
+    <section ref={ref} id="about" className="scroll-mt-28">
+      <div className="mont-wrap mt-4">
+        <div className="mont-card px-6 py-12 md:px-12 md:py-16">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <span className="mont-eyebrow">What I do</span>
+              <h2 className="mont-title mt-5 text-4xl md:text-5xl">
+                Solutions built{" "}
+                <span className="text-ink-soft">to meet the requirement</span>
+              </h2>
+            </div>
+            <p className="mont-index">(01 — Capabilities)</p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {data.map((item, i) => (
               <OfferCard
-                key={item.icon}
-                icon={getIcon(item.icon, 30)}
+                key={item.title}
+                index={i + 1}
+                icon={getIcon(item.icon, 26)}
                 title={item.title}
                 description={item.description}
               />
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>

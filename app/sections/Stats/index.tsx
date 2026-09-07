@@ -1,43 +1,28 @@
-import { COLORS } from "@/app/constants/Colors";
-import { useTheme } from "@/app/context/theme";
-import { useWidth } from "@/app/CustomHook/useWidth";
 import React from "react";
-import { CiCalendar } from "react-icons/ci";
-import { RiComputerLine } from "react-icons/ri";
-import { PiCertificateLight } from "react-icons/pi";
-import { FaCode } from "react-icons/fa6";
+
+const STATS = [
+  { value: "2+", label: "Years of experience" },
+  { value: "30+", label: "App deployments" },
+  { value: "10+", label: "Major features shipped" },
+  { value: "1200+", label: "Hours of DSA" },
+];
 
 function Stats() {
-  const { theme } = useTheme();
-  const width = useWidth();
-
   return (
-    <div
-      className="my-5 rounded-2xl mx-1.5 flex gap-20 justify-between items-center p-10"
-      style={{
-        background: theme === "light" ? COLORS.lightCardBg : COLORS.darkCardBg,
-        flexWrap: width! > 1000 ? "nowrap" : "wrap",
-      }}
-    >
-      <div className="flex flex-col gap-1">
-        <CiCalendar size={32} />
-        <p className="text-4xl mt-3 ml-2">1+</p>
-        <p className="ml-2 text-xl text-gray-500">Years of experience</p>
-      </div>
-      <div className="flex flex-col gap-1">
-        <RiComputerLine size={32} />
-        <p className="text-4xl mt-3 ml-2">10+</p>
-        <p className="ml-2 text-xl text-gray-500">Projects Completed</p>
-      </div>
-      <div className="flex flex-col gap-1">
-        <FaCode size={32} />
-        <p className="text-4xl mt-3 ml-2">1200+</p>
-        <p className="ml-2 text-xl text-gray-500">Hours of DSA</p>
-      </div>
-      <div className="flex flex-col gap-1">
-        <PiCertificateLight size={32} />
-        <p className="text-4xl mt-3 ml-2">2+</p>
-        <p className="ml-2 text-xl text-gray-500">Certificate Completed</p>
+    <div className="mont-wrap mt-4">
+      <div className="mont-panel-dark px-6 py-10 md:px-12 md:py-12">
+        <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
+          {STATS.map((s) => (
+            <div key={s.label} className="flex flex-col gap-1">
+              <p className="font-display text-5xl font-bold text-lime lg:text-6xl">
+                {s.value}
+              </p>
+              <p className="mt-1 text-sm text-cream/60 lg:text-base">
+                {s.label}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

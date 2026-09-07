@@ -1,70 +1,67 @@
-import React from "react";
+"use client";
 
-import { COLORS } from "@/app/constants/Colors";
-import { useTheme } from "@/app/context/theme";
-import { useWidth } from "@/app/CustomHook/useWidth";
-import {
-  Skills as TechSkills,
-  frontend,
-  backend,
-  database,
-  tools,
-  others,
-} from "./data.json";
+import React from "react";
 import Image from "next/image";
+
+import { Skills as TechSkills, categories } from "./data.json";
 import { useScroll } from "@/app/context/ScrollContext";
 
 function Skills() {
-  const { theme } = useTheme();
-  const width = useWidth();
   const { skillsRef: ref } = useScroll();
 
   return (
-    <section ref={ref} id="skills" className="scroll-mt-5">
-      <div
-        className="my-5 rounded-3xl mx-1.5 p-10"
-        style={{
-          background:
-            theme === "light" ? COLORS.lightCardBg : COLORS.darkCardBg,
-        }}
-      >
-        <p className="text-3xl text-center">My Skills</p>
-        <div className="flex justify-between gap-15 mt-[2%] items-center flex-wrap">
-          <div className="flex gap-7 border-2 rounded-xl p-5 flex-wrap w-[100%] md:w-[43%]">
-            {TechSkills.map((skill, index) => {
-              return (
-                <Image
-                  key={index}
-                  src={skill}
-                  alt="skill-image"
-                  width={60}
-                  height={60}
-                  className="object-contain"
-                />
-              );
-            })}
+    <section ref={ref} id="skills" className="scroll-mt-28">
+      <div className="mont-wrap mt-4">
+        <div className="mont-card px-6 py-12 md:px-12 md:py-16">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <span className="mont-eyebrow">Skills</span>
+              <h2 className="mont-title mt-5 text-4xl md:text-5xl">
+                Tools I <span className="text-ink-soft">build with</span>
+              </h2>
+            </div>
+            <p className="mont-index">(05 — Stack)</p>
           </div>
 
-          <ul className="flex flex-col gap-3 w-[100%] md:w-[50%]">
-            <li className="list-disc text-lg">
-              Frontend:{" "}
-              <span className="text-gray-500">{frontend.join(", ")}</span>
-            </li>
-            <li className="list-disc text-lg">
-              Backend:{" "}
-              <span className="text-gray-500">{backend.join(", ")}</span>
-            </li>
-            <li className="list-disc text-lg">
-              Database:{" "}
-              <span className="text-gray-500">{database.join(", ")}</span>
-            </li>
-            <li className="list-disc text-lg">
-              Tools: <span className="text-gray-500">{tools.join(", ")}</span>
-            </li>
-            <li className="list-disc text-lg">
-              Others: <span className="text-gray-500">{others.join(", ")}</span>
-            </li>
-          </ul>
+          <div className="mt-12 flex flex-col gap-10 lg:flex-row lg:gap-16">
+            {/* logo grid */}
+            <div className="w-full lg:w-[42%]">
+              <div className="grid grid-cols-5 gap-4 rounded-2xl border border-border bg-cream-2 p-6">
+                {TechSkills.map((skill) => (
+                  <div
+                    key={skill.name}
+                    title={skill.name}
+                    className="flex aspect-square items-center justify-center rounded-xl bg-paper p-2.5"
+                  >
+                    <Image
+                      src={skill.icon}
+                      alt={skill.name}
+                      width={44}
+                      height={44}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* category list */}
+            <div className="w-full lg:w-[58%]">
+              <dl className="flex flex-col">
+                {categories.map((c) => (
+                  <div
+                    key={c.label}
+                    className="flex flex-col gap-1 border-b border-border py-4 md:flex-row md:gap-8"
+                  >
+                    <dt className="font-display w-32 shrink-0 text-lg font-medium">
+                      {c.label}
+                    </dt>
+                    <dd className="text-ink-soft">{c.items}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
         </div>
       </div>
     </section>
