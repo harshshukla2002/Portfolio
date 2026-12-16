@@ -4,6 +4,7 @@ import React from "react";
 
 import { projects } from "./data.json";
 import ProjectCard from "@/app/components/ProjectCard";
+import Stagger from "@/app/components/Stagger";
 import { useScroll } from "@/app/context/ScrollContext";
 
 function Projects() {
@@ -23,7 +24,7 @@ function Projects() {
             <p className="mont-index">(04 — Projects)</p>
           </div>
 
-          <div className="mt-12 flex flex-col divide-y divide-border">
+          <Stagger className="mt-12 flex flex-col divide-y divide-border">
             {projects.map((proj, i) => (
               <ProjectCard
                 key={proj.title}
@@ -39,7 +40,7 @@ function Projects() {
                 private={proj.private}
               />
             ))}
-          </div>
+          </Stagger>
         </div>
       </div>
     </section>

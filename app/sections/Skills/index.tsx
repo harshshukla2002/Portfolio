@@ -5,6 +5,7 @@ import Image from "next/image";
 
 import { Skills as TechSkills, categories } from "./data.json";
 import { useScroll } from "@/app/context/ScrollContext";
+import Stagger from "@/app/components/Stagger";
 
 function Skills() {
   const { skillsRef: ref } = useScroll();
@@ -26,12 +27,12 @@ function Skills() {
           <div className="mt-12 flex flex-col gap-10 lg:flex-row lg:gap-16">
             {/* logo grid */}
             <div className="w-full lg:w-[42%]">
-              <div className="grid grid-cols-5 gap-4 rounded-2xl border border-border bg-cream-2 p-6">
+              <Stagger className="grid grid-cols-5 gap-4 rounded-2xl border border-border bg-cream-2 p-6">
                 {TechSkills.map((skill) => (
                   <div
                     key={skill.name}
                     title={skill.name}
-                    className="flex aspect-square items-center justify-center rounded-xl bg-paper p-2.5"
+                    className="flex aspect-square items-center justify-center rounded-xl bg-white p-2.5 shadow-[0_6px_18px_-10px_rgba(0,0,0,0.9)] transition-transform hover:scale-105"
                   >
                     <Image
                       src={skill.icon}
@@ -42,12 +43,12 @@ function Skills() {
                     />
                   </div>
                 ))}
-              </div>
+              </Stagger>
             </div>
 
             {/* category list */}
             <div className="w-full lg:w-[58%]">
-              <dl className="flex flex-col">
+              <Stagger as="dl" className="flex flex-col">
                 {categories.map((c) => (
                   <div
                     key={c.label}
@@ -59,7 +60,7 @@ function Skills() {
                     <dd className="text-ink-soft">{c.items}</dd>
                   </div>
                 ))}
-              </dl>
+              </Stagger>
             </div>
           </div>
         </div>

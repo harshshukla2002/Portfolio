@@ -2,6 +2,7 @@ import React from "react";
 
 import { education } from "./data.json";
 import "./styles.css";
+import Stagger from "@/app/components/Stagger";
 
 function Education() {
   return (
@@ -17,7 +18,7 @@ function Education() {
           <p className="mont-index">(03 — Background)</p>
         </div>
 
-        <ul className="StepProgress mt-12">
+        <Stagger as="ul" className="StepProgress mt-12">
           {education.map((ed) => (
             <li className="StepProgress-item" key={ed.degree}>
               <p className="text-sm font-medium uppercase tracking-wider text-ink-soft">
@@ -29,7 +30,7 @@ function Education() {
               <p className="mt-1 text-ink-soft">{ed.from}</p>
             </li>
           ))}
-        </ul>
+        </Stagger>
       </div>
     </div>
   );

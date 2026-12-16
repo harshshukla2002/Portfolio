@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import MainProvider from "./components/MainProvider";
+import CursorGlow from "./components/CursorGlow";
 import { ScrollProvider } from "./context/ScrollContext";
 
 export const spaceGrotesk = Space_Grotesk({
@@ -56,6 +57,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${spaceGrotesk.variable} ${inter.variable} antialiased`}>
+        <CursorGlow />
         <ScrollProvider>
           <MainProvider>
             <Navbar />

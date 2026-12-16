@@ -22,13 +22,13 @@ function CompanyCard({
     <button
       type="button"
       onClick={() => onClick(company)}
-      className={`flex items-center gap-4 rounded-2xl border p-4 text-left transition-all ${
+      className={`flex items-center gap-4 rounded-2xl border p-4 text-left backdrop-blur-xl transition-all ${
         active
-          ? "border-transparent bg-ink text-cream"
-          : "border-border bg-cream-2 text-ink hover:border-ink/40"
+          ? "border-transparent bg-lime text-on-accent shadow-[0_0_34px_-6px_var(--accent-glow)]"
+          : "border-white/10 bg-white/[0.03] text-ink hover:-translate-y-0.5 hover:border-lime/40 hover:bg-white/[0.05]"
       }`}
     >
-      <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-paper">
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white">
         <Image
           src={image}
           alt={company}
@@ -41,9 +41,7 @@ function CompanyCard({
         <p className="font-display text-lg font-medium leading-tight">
           {company}
         </p>
-        <p
-          className={`text-sm ${active ? "text-cream/60" : "text-ink-soft"}`}
-        >
+        <p className={`text-sm ${active ? "text-on-accent/60" : "text-ink-soft"}`}>
           {duration}
         </p>
       </div>

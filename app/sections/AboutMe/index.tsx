@@ -17,6 +17,7 @@ import {
 
 import { data } from "./data.json";
 import OfferCard from "@/app/components/OfferCard";
+import Stagger from "@/app/components/Stagger";
 import { useScroll } from "@/app/context/ScrollContext";
 
 function AboutMe() {
@@ -68,7 +69,7 @@ function AboutMe() {
             <p className="mont-index">(01 — Capabilities)</p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {data.map((item, i) => (
               <OfferCard
                 key={item.title}
@@ -78,7 +79,7 @@ function AboutMe() {
                 description={item.description}
               />
             ))}
-          </div>
+          </Stagger>
         </div>
       </div>
     </section>

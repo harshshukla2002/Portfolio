@@ -7,7 +7,7 @@ const MainProvider = ({
 }: Readonly<{
   children: React.ReactNode;
 }>) => {
-  return <div className="min-h-screen w-full bg-cream pt-4 pb-0">{children}</div>;
+  return <div className="min-h-screen w-full pt-4 pb-0">{children}</div>;
 };
 
 export default MainProvider;

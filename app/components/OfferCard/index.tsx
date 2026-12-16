@@ -9,19 +9,15 @@ interface OfferCardProps {
 
 function OfferCard({ title, icon, description, index }: OfferCardProps) {
   return (
-    <div className="group flex h-full flex-col gap-4 rounded-2xl border border-border bg-cream-2 p-6 transition-colors hover:bg-ink hover:text-cream">
+    <div className="group flex h-full flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-lime/40 hover:bg-white/[0.05] hover:shadow-[0_0_44px_-14px_var(--accent-glow)]">
       <div className="flex items-center justify-between">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-lime text-ink">
+        <span className="orb flex h-11 w-11 items-center justify-center">
           {icon}
         </span>
-        <span className="mont-index group-hover:text-cream/50">
-          {String(index).padStart(2, "0")}
-        </span>
+        <span className="mont-index">{String(index).padStart(2, "0")}</span>
       </div>
       <p className="font-display text-xl font-medium">{title}</p>
-      <p className="text-[15px] leading-relaxed text-ink-soft group-hover:text-cream/70">
-        {description}
-      </p>
+      <p className="text-[15px] leading-relaxed text-ink-soft">{description}</p>
     </div>
   );
 }

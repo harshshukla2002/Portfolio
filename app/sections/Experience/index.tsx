@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { Companies, CompanyDetails } from "./data.json";
 import CompanyCard from "@/app/components/CompanyCard";
 import CompanyDetailsCard from "@/app/components/CompanyDetailsCard";
+import Stagger from "@/app/components/Stagger";
 import { useScroll } from "@/app/context/ScrollContext";
 
 function Experience() {
@@ -27,7 +28,7 @@ function Experience() {
           </div>
 
           <div className="mt-12 flex flex-col gap-10 lg:flex-row lg:gap-16">
-            <div className="flex w-full flex-col gap-4 lg:w-[42%]">
+            <Stagger className="flex w-full flex-col gap-4 lg:w-[42%]">
               {Companies.map((company) => (
                 <CompanyCard
                   key={company.company}
@@ -38,7 +39,7 @@ function Experience() {
                   onClick={setSelectedCompany}
                 />
               ))}
-            </div>
+            </Stagger>
             <div className="w-full lg:w-[58%]">
               {CompanyDetails.map((detail) => {
                 if (detail.company === selectedCompany) {
