@@ -1,7 +1,7 @@
 import React from "react";
 
 const STATS = [
-  { value: "2+", label: "Years of experience" },
+  { value: "2.5+", label: "Years of experience" },
   { value: "30+", label: "App deployments" },
   { value: "10+", label: "Major features shipped" },
   { value: "1200+", label: "Hours of DSA" },

@@ -17,7 +17,7 @@ import { useWidth } from "@/app/CustomHook/useWidth";
 import { useScroll } from "@/app/context/ScrollContext";
 
 const RESUME_URL =
-  "https://drive.google.com/file/d/1Ex4jvjVNjB4Lnxo3eTj8g_-np3AdMNGQ/view?usp=sharing";
+  "https://drive.google.com/file/d/1YijcONLn2f9HSgHhxXI7OOEJy2r_RwYa/view?usp=sharing";
 
 const Navbar = () => {
   const width = useWidth();

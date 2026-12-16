@@ -2,17 +2,17 @@ import React from "react";
 
 const ITEMS = [
   "React Native",
+  "New Architecture",
   "TypeScript",
-  "React",
-  "Next.js",
+  "Kotlin Native Modules",
   "Node.js",
-  "Firebase",
-  "Redux",
-  "Expo",
+  "MQTT",
+  "Socket.IO",
   "Payments",
+  "Firebase",
   "MongoDB",
-  "REST APIs",
-  "System Design",
+  "CodePush",
+  "CI/CD",
 ];
 
 const Marquee = () => {

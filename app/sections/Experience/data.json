@@ -21,48 +21,77 @@
       "company": "Kazam",
       "position": "Software Developer Engineer I",
       "highlights": [
-        { "value": "30+", "label": "Branded apps shipped" },
-        { "value": "~40%", "label": "Faster startup" },
-        { "value": "~80%", "label": "More stable releases" }
+        {
+          "value": "30+",
+          "label": "Branded apps shipped"
+        },
+        {
+          "value": "~40%",
+          "label": "Faster startup"
+        },
+        {
+          "value": "~80%",
+          "label": "More stable releases"
+        }
       ],
       "job-description": [
         "Developed and maintained production React Native apps for an EV charging platform, supporting 30+ branded apps and thousands of users across iOS and Android.",
-        "Built scalable white-label architecture with dynamic theming and Firebase Remote Config, enabling multiple branded apps from a shared codebase.",
-        "Integrated multiple payment gateways end-to-end (Razorpay, Stripe, PayPlus, and more) — SDK integration, order lifecycle, transaction handling, and failure scenarios.",
-        "Improved app startup performance by ~40% and release stability by ~80% through lazy loading, render optimization, and a dedicated stable/release workflow."
+        "Built scalable white-label architecture with dynamic theming and Firebase Remote Config, enabling 30+ branded apps from a single shared codebase.",
+        "Integrated PhonePe and WebXPay (MPGS) and wrote a native Android payment module in Kotlin (Jetpack Compose) bridged into React Native for CashBaba; extended and maintained Razorpay, Stripe, and SSLCommerz — order lifecycle, webhook processing (verification, retries, idempotency), and failure scenarios.",
+        "Improved app startup by ~40% and release stability by ~80% through Hermes profiling, render optimization, and a Fastlane CI/CD + CodePush OTA release workflow."
       ],
       "technologies": [
         "React Native",
         "TypeScript",
+        "Kotlin",
         "Firebase",
+        "PhonePe",
+        "WebXPay",
         "Razorpay",
-        "Stripe"
+        "Stripe",
+        "Node.js",
+        "CodePush"
       ]
     },
     {
       "company": "Anugraha Exceed Incorporated",
       "position": "Mobile Application Developer",
       "highlights": [
-        { "value": "30%", "label": "Faster data entry" },
-        { "value": "iOS + Android", "label": "Cross-platform" }
+        {
+          "value": "30%",
+          "label": "Faster data entry"
+        },
+        {
+          "value": "iOS + Android",
+          "label": "Cross-platform"
+        }
       ],
       "job-description": [
         "Built dynamic aviation data-entry forms with field-level validation, improving pilot training record data-entry efficiency by 30%.",
         "Developed a calendar-based scheduling module for pilot training sessions, replacing manual coordination with a structured, filterable workflow.",
         "Collaborated with backend and product teams to translate requirements into reusable, maintainable React Native components."
       ],
-      "technologies": ["React Native", "TypeScript"]
+      "technologies": [
+        "React Native",
+        "TypeScript"
+      ]
     },
     {
       "company": "Masai School",
       "position": "SDE Intern",
       "highlights": [
-        { "value": "3+", "label": "Core modules built" },
-        { "value": "JWT", "label": "Auth & refresh flows" }
+        {
+          "value": "3+",
+          "label": "Core modules built"
+        },
+        {
+          "value": "JWT",
+          "label": "Auth & refresh flows"
+        }
       ],
       "job-description": [
         "Built authentication and user-profile modules for the Trifit React Native app using Redux, including protected navigation based on session state.",
-        "Developed RESTful backend APIs using Node.js, Express.js, and MongoDB — including queries, indexing, validation, and API integration.",
+        "Developed RESTful backend APIs using Node.js, Express.js, and MongoDB — schema design, queries, validation, and API integration.",
         "Implemented JWT-based authentication with secure token handling and refresh flows, maintaining sessions across app restarts."
       ],
       "technologies": [

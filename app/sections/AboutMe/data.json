@@ -3,7 +3,7 @@
     {
       "icon": "desktop",
       "title": "Mobile App Development",
-      "description": "Building and maintaining production-grade React Native apps for iOS and Android using TypeScript, the New Architecture, JSI, and TurboModules."
+      "description": "Building and maintaining production-grade React Native apps for iOS and Android in TypeScript, running on React Native's New Architecture (Fabric) with Hermes, native modules (Kotlin bridge), and CodePush OTA updates."
     },
     {
       "icon": "database",
@@ -13,7 +13,7 @@
     {
       "icon": "api",
       "title": "Payment Integrations",
-      "description": "End-to-end workflows across multiple payment gateways (Razorpay, Stripe, PayPlus, and more) — SDK integration, order lifecycle, transaction handling, and failure scenarios across thousands of transactions."
+      "description": "End-to-end workflows across 5+ payment gateways (PhonePe, WebXPay/MPGS, CashBaba, Razorpay, Stripe, SSLCommerz) — SDK and native integration, order lifecycle, webhook handling, and failure scenarios across thousands of transactions."
     },
     {
       "icon": "performance",
@@ -23,7 +23,7 @@
     {
       "icon": "ai",
       "title": "Backend & APIs",
-      "description": "RESTful APIs with Node.js, Express.js, and MongoDB — including JWT auth, indexing, validation, and aggregation for data-heavy endpoints."
+      "description": "RESTful APIs with Node.js, Express.js, and MongoDB — JWT auth, schema design, validation, and payment webhook processing (verification, retries, idempotency)."
     },
     {
       "icon": "realtime",

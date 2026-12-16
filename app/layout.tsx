@@ -19,7 +19,7 @@ export const inter = Inter({
 
 const SITE_URL = "https://harshshukla2002in.vercel.app";
 const DESCRIPTION =
-  "React Native / Software Engineer with 2+ years building production-grade mobile apps across EV-tech, aviation, and fitness domains.";
+  "React Native / Software Engineer with 2.5+ years building production-grade mobile apps across EV-tech, aviation, and fitness domains.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

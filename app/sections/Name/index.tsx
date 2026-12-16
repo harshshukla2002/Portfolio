@@ -5,7 +5,7 @@ import React from "react";
 import { FiArrowUpRight, FiArrowDown } from "react-icons/fi";
 
 const RESUME_URL =
-  "https://drive.google.com/file/d/1Ex4jvjVNjB4Lnxo3eTj8g_-np3AdMNGQ/view?usp=sharing";
+  "https://drive.google.com/file/d/1YijcONLn2f9HSgHhxXI7OOEJy2r_RwYa/view?usp=sharing";
 
 const TECH = ["React Native", "TypeScript", "React", "Next.js", "Node.js"];
 
@@ -28,7 +28,7 @@ const Name = () => {
 
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-ink-soft">
               React Native / Software Engineer with{" "}
-              <span className="text-ink font-medium">2+ years</span> shipping
+              <span className="text-ink font-medium">2.5+ years</span> shipping
               production apps across EV-tech, aviation, and fitness — from
               white-label architecture and payments to performance and real-time
               features.

@@ -19,7 +19,7 @@ function Experience() {
             <div>
               <span className="mont-eyebrow">Experience</span>
               <h2 className="mont-title mt-5 max-w-2xl text-4xl md:text-5xl">
-                2+ years building{" "}
+                2.5+ years building{" "}
                 <span className="text-ink-soft">production mobile apps</span>
               </h2>
             </div>

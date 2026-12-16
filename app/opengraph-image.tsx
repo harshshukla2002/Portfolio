@@ -68,7 +68,7 @@ export default function OpengraphImage() {
             color: "#6F6F63",
           }}
         >
-          <span>2+ years · EV-tech · Aviation · Fitness</span>
+          <span>2.5+ years · EV-tech · Aviation · Fitness</span>
           <span>harshshukla2002in.vercel.app</span>
         </div>
       </div>

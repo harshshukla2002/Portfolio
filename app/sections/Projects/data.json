@@ -5,14 +5,25 @@
       "type": "Professional",
       "period": "2025 — Present",
       "role": "React Native · SDE I",
-      "desc": "A React Native platform powering 30+ branded EV-charging apps from a single shared codebase — dynamic theming, Firebase Remote Config, multi-gateway payments, and real-time charging and user workflows across iOS and Android. Improved startup ~40% and release stability ~80%.",
-      "clients": ["HPCL", "Servotech", "Zynetic", "Nikol EV", "EVFC"],
+      "desc": "A React Native platform powering 30+ branded EV-charging apps from a single shared codebase — dynamic theming, Firebase Remote Config, 5+ payment gateways (including a native Android module in Kotlin bridged into React Native), server-side webhook processing, and real-time charging workflows over MQTT, Socket.IO, and REST polling across iOS and Android. Improved startup ~40% and release stability ~80%.",
+      "clients": [
+        "HPCL",
+        "Servotech",
+        "Zynetic",
+        "Nikol EV",
+        "EVFC"
+      ],
       "tech": [
         "React Native",
         "TypeScript",
+        "Kotlin",
         "Firebase",
-        "Razorpay",
-        "Stripe",
+        "PhonePe",
+        "WebXPay",
+        "MQTT",
+        "Socket.IO",
+        "Node.js",
+        "CodePush",
         "Fastlane"
       ],
       "link": "",
@@ -25,7 +36,10 @@
       "role": "React Native Developer",
       "desc": "A cross-platform aviation app for airline pilot training — dynamic, field-validated data-entry forms (30% faster data entry) and a calendar-based scheduling module that replaced manual coordination with a structured, filterable workflow.",
       "clients": [],
-      "tech": ["React Native", "TypeScript"],
+      "tech": [
+        "React Native",
+        "TypeScript"
+      ],
       "link": "",
       "private": true
     },
@@ -34,9 +48,15 @@
       "type": "Professional",
       "period": "2023 — 2024",
       "role": "React Native · Full Stack",
-      "desc": "Authentication and user-profile modules for the Trifit fitness app using Redux and protected navigation, with JWT auth and refresh flows, backed by RESTful Node.js / Express / MongoDB APIs with indexing and validation.",
+      "desc": "Authentication and user-profile modules for the Trifit fitness app using Redux and protected navigation, with JWT auth and refresh flows, backed by RESTful Node.js / Express / MongoDB APIs with schema design and validation.",
       "clients": [],
-      "tech": ["React Native", "Redux", "Node.js", "Express.js", "MongoDB"],
+      "tech": [
+        "React Native",
+        "Redux",
+        "Node.js",
+        "Express.js",
+        "MongoDB"
+      ],
       "link": "",
       "private": true
     }

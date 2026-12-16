@@ -41,11 +41,10 @@
       "icon": "https://www.svgrepo.com/show/373595/firebase.svg"
     }
   ],
-
   "categories": [
     {
       "label": "Mobile",
-      "items": "React Native (New Architecture, JSI, TurboModules), Redux, Expo"
+      "items": "React Native (New Architecture / Fabric, Hermes), Redux, CodePush (OTA), native modules (Kotlin bridge), Expo"
     },
     {
       "label": "Frontend",
@@ -61,11 +60,15 @@
     },
     {
       "label": "Payments",
-      "items": "Razorpay, Stripe, PayPlus & more (SDK, Order Lifecycle, Transaction Handling)"
+      "items": "Razorpay, PhonePe, Stripe, SSLCommerz, WebXPay (MPGS), CashBaba (SDK & native integration, webhooks)"
+    },
+    {
+      "label": "Real-time",
+      "items": "MQTT, Socket.IO, WebSockets, REST polling"
     },
     {
       "label": "Tools",
-      "items": "Git, Firebase, GitHub Actions"
+      "items": "Git & GitHub, Fastlane, CI/CD, CodePush, Gradle, Xcode"
     },
     {
       "label": "Core",
